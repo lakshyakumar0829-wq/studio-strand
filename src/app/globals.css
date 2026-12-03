@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #F5F1EA;
+  --bg-linen: #EBE4D8;
+  --bg-charcoal: #1A1A1A;
+  --bg-umber: #22201E;
+  --bg-deep: #141414;
+  --accent-bronze: #B08D57;
+  --accent-sage: #8A9A8B;
+  --ink-primary: #1A1A1A;
+  --ink-muted: #5E584F;
+  --ink-ivory: #F5F1EA;
+  --ink-ivory-muted: #A79F93;
+  --border-light: rgba(26, 26, 26, 0.12);
+  --border-dark: rgba(245, 241, 234, 0.14);
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-ivory: #F5F1EA;
+  --color-linen: #EBE4D8;
+  --color-charcoal: #1A1A1A;
+  --color-umber: #22201E;
+  --color-bronze: #B08D57;
+  --color-sage: #8A9A8B;
+}
+
+html {
+  background-color: var(--bg-charcoal);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(176, 141, 87, 0.25);
+  color: inherit;
+}
+
+/* Warm editorial photography grading */
+.warm-grade {
+  filter: sepia(0.08) saturate(0.92) contrast(1.03) brightness(0.98);
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.65'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Ken Burns slow zoom */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marqueeScrollReverse 42s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee,
+.marquee-wrap:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Editorial container rhythm */
+.studio-container {
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 4.5rem);
+  padding-right: clamp(1.25rem, 4vw, 4.5rem);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none !important;
+  }
+}
